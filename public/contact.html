@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>お問い合わせ | FR0M CREATE</title>
+<meta name="description" content="お問い合わせ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Space+Grotesk:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="contact.html">
+<section class="phero" style="--pc:var(--c2)">
+  <div class="ring2" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">HOME</a> / CONTACT</div>
+    <h1 class="rv">Let's<br>Talk.<small>お問い合わせ</small></h1>
+    <p class="plead rv">なんでも、まずは話しましょう。<br>通常2営業日以内に返信します。</p>
+  </div>
+</section><section class="sec"><div class="wrap">
+<form class="form rv" id="cform">
+  <div class="two">
+    <div><label for="name">お名前<i>*</i></label><input id="name" name="name" required placeholder="山田 太郎"></div>
+    <div><label for="company">会社名</label><input id="company" name="company" placeholder="株式会社〇〇"></div>
+  </div>
+  <div><label for="email">メールアドレス<i>*</i></label><input id="email" name="email" type="email" required placeholder="example@company.com"></div>
+  <div class="two">
+    <div><label for="type">ご相談の種類<i>*</i></label><select id="type" name="type" required>
+      <option value="">選んでください</option><option>映像制作</option><option>SNS運用</option><option>イベント</option><option>営業代行</option><option>その他</option></select></div>
+    <div><label for="budget">ご予算</label><select id="budget" name="budget">
+      <option value="">選んでください</option><option>50万円未満</option><option>50〜100万円</option><option>100〜200万円</option><option>200〜500万円</option><option>500万円以上</option><option>未定・相談したい</option></select></div>
+  </div>
+  <div><label for="deadline">ご希望の納期</label><input id="deadline" name="deadline" placeholder="2027年3月末、なるべく早く、など"></div>
+  <div><label for="message">ご相談内容<i>*</i></label><textarea id="message" name="message" required placeholder="やりたいこと、困っていること、なんでも"></textarea></div>
+  <p class="note" style="margin-top:0">送信すると、<a href="privacy.html" style="text-decoration:underline">プライバシーポリシー</a>と<a href="legal.html" style="text-decoration:underline">特定商取引法に基づく表記</a>を確認したものとします。</p>
+  <div class="msg" id="cmsg"></div>
+  <button class="cta hov" type="submit" style="background:var(--ink);color:#fff">送信する <i>→</i></button>
+</form></div></section>
+<div id="site-footer"></div>
+
+<script src="assets/common.js"></script>
+<script>const f=document.getElementById('cform'),m=document.getElementById('cmsg');
+f.addEventListener('submit',async e=>{e.preventDefault();m.className='msg';
+  if(location.protocol==='file:'){m.className='msg ng';m.textContent='手元で開いているため送信できません。公開後に送信できます。';return}
+  const btn=f.querySelector('button');btn.disabled=true;btn.firstChild.textContent='送信中… ';
+  try{const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f).entries()))});
+    if(r.ok){f.reset();m.className='msg ok';m.textContent='送信しました。通常2営業日以内に返信します。'}else throw 0}
+  catch{m.className='msg ng';m.textContent='送信できませんでした。時間をおいて、もう一度お試しください。'}
+  btn.disabled=false;btn.firstChild.textContent='送信する ';});</script>
+</body>
+</html>

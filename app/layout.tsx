@@ -1,16 +1,10 @@
 import type { Metadata } from 'next';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
-import SmoothScroll from '@/components/SmoothScroll';
-import LoadingScreen from '@/components/LoadingScreen';
-import ScrollAnimations from '@/components/ScrollAnimations';
-import MarqueeBorder from '@/components/MarqueeBorder';
-import ScrollProgress from '@/components/ScrollProgress';
-import './globals.css';
 
+// 公開ページは public/ の静的HTML（2026-12 リニューアル）。
+// この layout を使うのは、決済審査用の2ページ（/legal-tokushoho-for-review/・/flow-price-for-review/）だけ。
+// 審査用ページは全画面を自前のスタイルで描くので、ここでは共通の見た目を持たせない。
 export const metadata: Metadata = {
-  title: 'FR0M CREATE | 理想を、現実に。',
-  description: '株式会社FR0M CREATE（フロムクリエイト）は、映像制作・SNS運用・クリエイターコミュニティ運営・After Effectsスクール運営を手がけるクリエイティブチームです。',
+  title: 'FR0M CREATE',
   robots: {
     index: false,
     follow: false,
@@ -20,22 +14,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ja">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet" />
-      </head>
-      <body>
-        <LoadingScreen />
-        <SmoothScroll />
-        <ScrollAnimations />
-        <ScrollProgress />
-        <MarqueeBorder />
-        <a href="#main" className="skip-link">メインコンテンツへスキップ</a>
-        <Header />
-        <main id="main">{children}</main>
-        <Footer />
-      </body>
+      <body style={{ margin: 0 }}>{children}</body>
     </html>
   );
 }

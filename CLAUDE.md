@@ -12,7 +12,16 @@
 
 git push origin main
 
+## サイトの作り（2026-12 リニューアル後）
+- 公開ページは `public/` の静的HTML（index.html ほか12ページ、assets/、images/）。デザインの原本は
+  `~/kaihatsu/fromcreate/02_新デザイン_202612/fromcreate-site`
+- Next.js に残っているのは次の3つだけ
+  - `app/api/contact`：お問い合わせのメール送信（Resend）
+  - `app/legal-tokushoho-for-review`・`app/flow-price-for-review`：決済審査（UnivaPay）用の隠しページ。
+    URL・中身・個別の noindex をそのまま残す（2026-12-06 決定）。メニューからはリンクしない
+- 旧URLからの 301 転送は `next.config.ts` の `oldToNew`
+- 検索に出ない設定は3か所（各HTMLの meta robots、`public/robots.txt`、`next.config.ts` の X-Robots-Tag）
+
 ## 禁止事項
 - ユーザー確認なしでの強制 push（--force）
-- ContactForm.tsx、HeroVideo、BreakoutGame、HeroCanvas、PixelPenguins、
-  SectionVideo の意図しない変更
+- 審査用の2ページと `components/ReviewPageNav.tsx` の意図しない変更・削除
