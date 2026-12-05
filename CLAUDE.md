@@ -19,6 +19,11 @@ git push origin main
   - `app/api/contact`：お問い合わせのメール送信（Resend）
   - `app/legal-tokushoho-for-review`・`app/flow-price-for-review`：決済審査（UnivaPay）用の隠しページ。
     URL・中身・個別の noindex をそのまま残す（2026-12-06 決定）。メニューからはリンクしない
+- URLは「.html」なしの「/works/」の形（旧サイトと同じ形）。`next.config.ts` の `pages` で /works/ → works.html を表示し、
+  /works.html は /works/ へ 301 転送する。新しいページを足すときは `pages` にも足す
+- そのため public/ のHTMLとJSは、デザインの原本から次の点を書き換えてある。原本の修正版を受け取ったら同じ書き換えが必要
+  - ページへのリンク・`data-page`：`works.html` → `/works/`、`index.html` → `/`
+  - CSS・JS・画像の読み込み先：`assets/…`・`images/…` → `/assets/…`・`/images/…`
 - 旧URLからの 301 転送は `next.config.ts` の `oldToNew`
 - 検索に出ない設定は3か所（各HTMLの meta robots、`public/robots.txt`、`next.config.ts` の X-Robots-Tag）
 

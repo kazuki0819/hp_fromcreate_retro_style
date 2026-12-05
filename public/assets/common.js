@@ -3,12 +3,12 @@
 const page=document.body.dataset.page||'';
 
 // ===== ヘッダー =====
-const NAV=[['index.html#service','Service'],['works.html','Works'],['event.html','Event'],['about.html','About'],['contact.html','Contact ↗']];
+const NAV=[['/#service','Service'],['/works/','Works'],['/event/','Event'],['/about/','About'],['/contact/','Contact ↗']];
 document.body.insertAdjacentHTML('afterbegin',`
 <div class="cur" id="cur"></div>
 <header>
   <div class="wrap hd">
-    <a href="index.html" class="logo">FR0M CREATE</a>
+    <a href="/" class="logo">FR0M CREATE</a>
     <nav>${NAV.map(([h,t])=>`<a href="${h}"${page&&h.startsWith(page)?' aria-current="page"':''}><span data-t="${t}">${t}</span></a>`).join('')}</nav>
   </div>
 </header>`);
@@ -19,17 +19,17 @@ if(ft){
   ft.outerHTML=`
 <section id="contact" class="contact">
   <div class="wrap">
-    ${page==='contact'?'':`<a href="contact.html" class="big hov" id="big">Let's<br>Create.</a>
+    ${page==='contact'?'':`<a href="/contact/" class="big hov" id="big">Let's<br>Create.</a>
     <div class="row">
       <p>映像も、SNSも、イベントも、営業も<br>お気軽にご相談ください。</p>
-      <a class="cta hov" href="contact.html">お問い合わせ <i>→</i></a>
+      <a class="cta hov" href="/contact/">お問い合わせ <i>→</i></a>
     </div>`}
     <div class="foot">
       <span>© 2026 FR0M CREATE Inc.</span>
       <nav>
-        <a href="video.html">映像制作</a><a href="sns.html">SNS運用</a><a href="event.html">イベント</a><a href="sales.html">営業代行</a>
-        <a href="works.html">実績</a><a href="flow-price.html">流れ・料金</a><a href="faq.html">FAQ</a><a href="about.html">会社情報</a>
-        <a href="privacy.html">プライバシーポリシー</a><a href="legal.html">特定商取引法に基づく表記</a>
+        <a href="/video/">映像制作</a><a href="/sns/">SNS運用</a><a href="/event/">イベント</a><a href="/sales/">営業代行</a>
+        <a href="/works/">実績</a><a href="/flow-price/">流れ・料金</a><a href="/faq/">FAQ</a><a href="/about/">会社情報</a>
+        <a href="/privacy/">プライバシーポリシー</a><a href="/legal/">特定商取引法に基づく表記</a>
       </nav>
     </div>
   </div>

@@ -1,20 +1,31 @@
 import type { NextConfig } from "next";
 
-// 旧サイト（Next.js のページ）から新サイト（public/ の静的HTML）への 301 転送。
+// 公開ページは public/ の静的HTML。URLは旧サイトと同じ「/works/」の形で見せる（2026-12）。
+// 例: /works/ を開くと public/works.html を表示し、/works.html を開いたら /works/ へ転送する。
+const pages = [
+  "video",
+  "sns",
+  "event",
+  "sales",
+  "works",
+  "flow-price",
+  "faq",
+  "about",
+  "contact",
+  "privacy",
+  "legal",
+];
+
+// 旧サイトのURLのうち、新サイトで名前が変わったものの 301 転送。
+// /works/・/about/・/flow-price/・/faq/・/contact/・/privacy/ は旧サイトと同じURLのまま表示する。
 // 決済審査用の /legal-tokushoho-for-review/ と /flow-price-for-review/ は Next.js のページのまま残すので、ここには入れない。
 const oldToNew: [string, string][] = [
   ["/service", "/#service"],
-  ["/service/video", "/video.html"],
-  ["/service/sns", "/sns.html"],
-  ["/service/community", "/event.html"],
+  ["/service/video", "/video/"],
+  ["/service/sns", "/sns/"],
+  ["/service/community", "/event/"],
   ["/service/school", "/"], // AEスクールのページは新サイトにないため、トップへ
-  ["/works", "/works.html"],
-  ["/about", "/about.html"],
-  ["/flow-price", "/flow-price.html"],
-  ["/faq", "/faq.html"],
-  ["/contact", "/contact.html"],
-  ["/privacy", "/privacy.html"],
-  ["/legal-tokushoho", "/legal.html"],
+  ["/legal-tokushoho", "/legal/"],
 ];
 
 const nextConfig: NextConfig = {
@@ -22,14 +33,20 @@ const nextConfig: NextConfig = {
     unoptimized: true,
   },
   trailingSlash: true,
-  redirects: async () =>
-    oldToNew.flatMap(([from, to]) => [
+  redirects: async () => [
+    ...oldToNew.flatMap(([from, to]) => [
       { source: from, destination: to, statusCode: 301 },
       { source: `${from}/`, destination: to, statusCode: 301 },
     ]),
+    // 2026-12-06〜の短い期間に使っていた「.html」付きURLから転送
+    { source: "/index.html", destination: "/", statusCode: 301 },
+    ...pages.map((p) => ({ source: `/${p}.html`, destination: `/${p}/`, statusCode: 301 as const })),
+  ],
   rewrites: async () => ({
-    // トップ（/）は public/index.html を表示する
-    beforeFiles: [{ source: "/", destination: "/index.html" }],
+    beforeFiles: [
+      { source: "/", destination: "/index.html" },
+      ...pages.map((p) => ({ source: `/${p}/`, destination: `/${p}.html` })),
+    ],
     afterFiles: [],
     fallback: [],
   }),
