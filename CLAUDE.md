@@ -25,7 +25,9 @@ git push origin main
   - ページへのリンク・`data-page`：`works.html` → `/works/`、`index.html` → `/`
   - CSS・JS・画像の読み込み先：`assets/…`・`images/…` → `/assets/…`・`/images/…`
 - 旧URLからの 301 転送は `next.config.ts` の `oldToNew`
-- 検索に出ない設定は3か所（各HTMLの meta robots、`public/robots.txt`、`next.config.ts` の X-Robots-Tag）
+- 2026-12-06 からサイトは検索に公開（公開ページの noindex は外した）。審査用の2ページだけは検索に出さない設定を
+  2か所に残す（各ページの metadata の robots、`next.config.ts` の `reviewPages` の X-Robots-Tag）。
+  `public/robots.txt` で審査用ページを Disallow しないこと（noindex が読まれなくなる）
 
 ## 禁止事項
 - ユーザー確認なしでの強制 push（--force）

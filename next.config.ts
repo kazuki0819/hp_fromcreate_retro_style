@@ -28,6 +28,9 @@ const oldToNew: [string, string][] = [
   ["/legal-tokushoho", "/legal/"],
 ];
 
+// 決済審査（UnivaPay）用の隠しページ。検索に出さない。
+const reviewPages = ["/legal-tokushoho-for-review", "/flow-price-for-review"];
+
 const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
@@ -50,17 +53,12 @@ const nextConfig: NextConfig = {
     afterFiles: [],
     fallback: [],
   }),
-  headers: async () => [
-    {
-      source: "/:path*",
-      headers: [
-        {
-          key: "X-Robots-Tag",
-          value: "noindex, nofollow",
-        },
-      ],
-    },
-  ],
+  // サイトは 2026-12-06 から検索に公開。決済審査用の2ページだけは引き続き検索に出さない。
+  headers: async () =>
+    reviewPages.flatMap((p) => [p, `${p}/:path*`]).map((source) => ({
+      source,
+      headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+    })),
 };
 
 export default nextConfig;
