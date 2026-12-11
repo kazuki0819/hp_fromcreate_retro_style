@@ -28,6 +28,10 @@ git push origin main
 - 2026-12-06 からサイトは検索に公開（公開ページの noindex は外した）。審査用の2ページだけは検索に出さない設定を
   2か所に残す（各ページの metadata の robots、`next.config.ts` の `reviewPages` の X-Robots-Tag）。
   `public/robots.txt` で審査用ページを Disallow しないこと（noindex が読まれなくなる）
+- 「株式会社FR0M CREATE」で検索に出すための設定（2026-12-12 クライアントの要望）。原本の修正版で上書きすると消えるので入れ直す
+  - index.html：社名入りの title・description・会社情報の構造化データ（JSON-LD）。about.html：社名入りの title・description
+  - 全公開ページの canonical、`public/sitemap.xml`（ページを足したら追記。審査用ページは入れない）
+  - 会社概要（社名・住所・代表など）が変わったら、index.html の JSON-LD も直す
 
 ## 禁止事項
 - ユーザー確認なしでの強制 push（--force）

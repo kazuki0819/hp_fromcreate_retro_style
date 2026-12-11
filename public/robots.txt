@@ -3,3 +3,5 @@
 # ここで Disallow すると検索エンジンが noindex を読めなくなるため、あえて書かない。
 User-agent: *
 Allow: /
+
+Sitemap: https://fromcreate.com/sitemap.xml
