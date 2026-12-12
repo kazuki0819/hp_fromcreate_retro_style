@@ -32,6 +32,7 @@ git push origin main
   - index.html：社名入りの title・description・会社情報の構造化データ（JSON-LD）。about.html：社名入りの title・description
   - 全公開ページの canonical、`public/sitemap.xml`（ページを足したら追記。審査用ページは入れない）
   - 会社概要（社名・住所・代表など）が変わったら、index.html の JSON-LD も直す
+  - index.html の `google-site-verification` は Google Search Console の所有権確認用。消すと確認が外れるので残す
 
 ## 禁止事項
 - ユーザー確認なしでの強制 push（--force）
