@@ -33,6 +33,8 @@ git push origin main
   - 全公開ページの canonical、`public/sitemap.xml`（ページを足したら追記。審査用ページは入れない）
   - 会社概要（社名・住所・代表など）が変わったら、index.html の JSON-LD も直す
   - index.html の `google-site-verification` は Google Search Console の所有権確認用。消すと確認が外れるので残す
+- サイトのアイコン（タブ・検索結果）は `app/favicon.ico`（2026-12-12 アボカドのロゴ。16/32/48px）。全公開ページの head の
+  `<link rel="icon" href="/favicon.ico" sizes="48x48">` も、原本の修正版で上書きしたら入れ直す
 
 ## 禁止事項
 - ユーザー確認なしでの強制 push（--force）
